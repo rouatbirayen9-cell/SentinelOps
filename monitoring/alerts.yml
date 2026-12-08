@@ -1,0 +1,11 @@
+groups:
+  - name: sentinelops_incidents
+    rules:
+      - alert: SentinelOpsApplicationDown
+        expr: up{job="sentinelops"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "SentinelOps application is offline"
+          description: "Prometheus cannot collect application metrics."
