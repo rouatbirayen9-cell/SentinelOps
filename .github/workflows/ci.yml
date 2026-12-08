@@ -31,7 +31,7 @@ jobs:
           cache: maven
 
       - name: Compile and test application
-        run: bash mvnw -B clean package
+        run: mvn -B clean package
 
       - name: Build Docker image
         run: docker build -t sentinelops:latest .
