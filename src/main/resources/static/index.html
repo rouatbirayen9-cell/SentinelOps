@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SentinelOps | DevSecOps Control Center</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+    --bg: #080e19;
+    --panel: #111c2e;
+    --border: #26354b;
+    --cyan: #22d3ee;
+    --green: #4ade80;
+    --muted: #94a3b8;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+header {
+    padding: 24px 5%;
+    border-bottom: 1px solid var(--border);
+    background: #0d1626;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--cyan);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+h1 { margin-bottom: 5px; }
+h2 { font-size: 19px; }
+p { color: var(--muted); line-height: 1.6; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.value {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 14px 0;
+    color: var(--cyan);
+}
+
+.online { color: var(--green); }
+.offline { color: #f87171; }
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stage {
+    flex: 1;
+    min-width: 110px;
+    background: #17263c;
+    border: 1px solid var(--border);
+    padding: 18px 12px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stage strong {
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.arrow { color: var(--cyan); }
+
+button, .link {
+    background: #153247;
+    color: var(--cyan);
+    border: 1px solid #24546b;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover, .link:hover {
+    background: #204a62;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">SENTINELOPS</div>
+        <div class="subtitle">DEVSECOPS CONTROL CENTER</div>
+    </div>
+    <div class="badge" id="systemBadge">CHECKING SYSTEM...</div>
+</header>
+
+<main>
+
+    <div class="label">Security operations / Overview</div>
+    <h1>Security & Infrastructure Dashboard</h1>
+    <p>Continuous integration, automated security analysis
+       and real-time application monitoring.</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="label">Application Health</div>
+            <div class="value" id="health">Checking...</div>
+            <p>Live Spring Boot Actuator health check</p>
+            <span class="badge">LIVE MONITORING</span>
+        </div>
+
+        <div class="card">
+            <div class="label">Health Check Latency</div>
+            <div class="value" id="latency">-- ms</div>
+            <p>Browser-to-application response time</p>
+            <span class="badge">LIVE METRIC</span>
+        </div>
+
+        <div class="card">
+            <div class="label">CI/CD Pipeline</div>
+            <div class="value">GitHub Actions</div>
+            <p>Automated integration and image publication</p>
+            <span class="badge">PLANNED</span>
+        </div>
+
+        <div class="card">
+            <div class="label">Secret Detection</div>
+            <div class="value">Gitleaks</div>
+            <p>Detection of exposed credentials and tokens</p>
+            <span class="badge">PLANNED</span>
+        </div>
+
+        <div class="card">
+            <div class="label">Vulnerability Scanner</div>
+            <div class="value">Trivy</div>
+            <p>Container and dependency security analysis</p>
+            <span class="badge">PLANNED</span>
+        </div>
+
+        <div class="card">
+            <div class="label">Static Code Analysis</div>
+            <div class="value">SonarCloud</div>
+            <p>Security, reliability and maintainability</p>
+            <span class="badge">PLANNED</span>
+        </div>
+
+        <div class="card">
+            <div class="label">Metrics Collection</div>
+            <div class="value">Prometheus</div>
+            <p>Application and JVM performance metrics</p>
+            <span class="badge">PLANNED</span>
+        </div>
+
+        <div class="card">
+            <div class="label">Observability</div>
+            <div class="value">Grafana</div>
+            <p>Dashboards and infrastructure supervision</p>
+            <span class="badge">PLANNED</span>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>DevSecOps Pipeline Architecture</h2>
+        <p>Target workflow: security validation before publication.</p>
+
+        <div class="pipeline">
+            <div class="stage">
+                <strong>01</strong>Git Push
+            </div>
+            <span class="arrow">&#8594;</span>
+            <div class="stage">
+                <strong>02</strong>Gitleaks
+            </div>
+            <span class="arrow">&#8594;</span>
+            <div class="stage">
+                <strong>03</strong>Maven
+            </div>
+            <span class="arrow">&#8594;</span>
+            <div class="stage">
+                <strong>04</strong>SonarCloud
+            </div>
+            <span class="arrow">&#8594;</span>
+            <div class="stage">
+                <strong>05</strong>Docker Build
+            </div>
+            <span class="arrow">&#8594;</span>
+            <div class="stage">
+                <strong>06</strong>Trivy
+            </div>
+            <span class="arrow">&#8594;</span>
+            <div class="stage">
+                <strong>07</strong>Publish
+            </div>
+        </div>
+
+        <p>Failed security checks must block image publication.</p>
+    </div>
+
+    <div class="actions">
+        <button id="refreshButton">Refresh Health Check</button>
+        <a class="link" href="/actuator/health" target="_blank"
+           rel="noopener">Health Endpoint</a>
+    </div>
+
+    <p id="lastCheck">Waiting for health check...</p>
+
+</main>
+
+<footer>
+    SENTINELOPS | SECURITY BY DESIGN | DEVSECOPS PROJECT
+</footer>
+
+<script>
+let checking = false;
+
+async function checkHealth() {
+    if (checking) return;
+    checking = true;
+
+    const start = performance.now();
+    const health = document.getElementById("health");
+    const badge = document.getElementById("systemBadge");
+    const latency = document.getElementById("latency");
+
+    try {
+        const response = await fetch("/actuator/health", {
+            cache: "no-store",
+            signal: AbortSignal.timeout(4000)
+        });
+
+        const data = await response.json();
+        const isHealthy = response.ok && data.status === "UP";
+
+        health.textContent = isHealthy ? "ONLINE" : "UNHEALTHY";
+        health.className = isHealthy ? "value online" : "value offline";
+
+        badge.textContent = isHealthy ?
+            "SYSTEM OPERATIONAL" : "SYSTEM WARNING";
+
+        badge.style.color = isHealthy ? "#4ade80" : "#f87171";
+
+        latency.textContent =
+            Math.round(performance.now() - start) + " ms";
+
+    } catch (error) {
+        health.textContent = "UNREACHABLE";
+        health.className = "value offline";
+        badge.textContent = "CONNECTION LOST";
+        badge.style.color = "#f87171";
+        latency.textContent = "-- ms";
+    } finally {
+        document.getElementById("lastCheck").textContent =
+            "Last health check: " + new Date().toLocaleTimeString();
+        checking = false;
+    }
+}
+
+document.getElementById("refreshButton")
+    .addEventListener("click", checkHealth);
+
+checkHealth();
+setInterval(checkHealth, 5000);
+</script>
+
+</body>
+</html>
