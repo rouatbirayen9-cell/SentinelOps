@@ -51,7 +51,7 @@ jobs:
           cache: maven
 
       - name: Compile and test application
-        run: mvn -B clean package
+        run: mvn -B clean verify
 
       - name: SonarCloud analysis and Quality Gate
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
