@@ -1,17 +1,29 @@
+# Configuration générale de Prometheus
 global:
+  # Collecter les métriques toutes les 5 secondes
   scrape_interval: 5s
+
+  # Vérifier les règles d'alerte toutes les 5 secondes
   evaluation_interval: 5s
 
+# Charger les règles de détection des incidents
 rule_files:
   - /etc/prometheus/alerts.yml
 
+# Envoyer les alertes vers Alertmanager
 alerting:
   alertmanagers:
     - static_configs:
         - targets: ['alertmanager:9093']
 
+# Configuration de la collecte des métriques
 scrape_configs:
+  # Nom de notre application à surveiller
   - job_name: 'sentinelops'
+
+    # Endpoint qui fournit les métriques
     metrics_path: '/actuator/prometheus'
+
+    # Adresse de notre application sur la machine Windows
     static_configs:
       - targets: ['host.docker.internal:8080']

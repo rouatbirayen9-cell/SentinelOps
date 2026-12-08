@@ -1,28 +1,42 @@
+#Automatiserr le pipeline
+# Nom de notre pipeline DevSecOps
 name: SentinelOps CI/CD
 
+# Déclenchement automatique du pipeline
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  # Possibilité de lancer le pipeline manuellement
   workflow_dispatch:
 
+# Limiter les permissions pour plus de sécurité
 permissions:
   contents: read
 
 jobs:
   build-and-test:
     name: Build and Test SentinelOps
+
+    # Machine virtuelle utilisée pour exécuter le pipeline
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     steps:
+
+      # ETAPE 1 : Récupérer le code depuis GitHub
+      # ETAPE 1 : Récupérer le code depuis GitHub
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          # Récupérer tout l'historique Git
           fetch-depth: 0
           persist-credentials: false
 
+      # ETAPE 2 : Détecter les secrets dans le code
+      # Gitleaks recherche les mots de passe, tokens et clés API
+      # Si un secret est détecté, le pipeline échoue
       - name: Run Gitleaks security scan
         run: |
           docker run --rm \
@@ -36,6 +50,7 @@ jobs:
             --report-path /reports/gitleaks-report.sarif \
             --exit-code 1
 
+      # Sauvegarder le rapport Gitleaks si le scan réussit
       - name: Upload Gitleaks report
         if: success()
         uses: actions/upload-artifact@v7
@@ -43,6 +58,7 @@ jobs:
           name: gitleaks-report
           path: ${{ runner.temp }}/gitleaks-report.sarif
 
+      # ETAPE 3 : Installer Java 21
       - name: Set up Java 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
@@ -50,11 +66,18 @@ jobs:
           java-version: '21'
           cache: maven
 
+      # ETAPE 4 : Compiler et tester notre application
+      # JaCoCo génère aussi le rapport de couverture du code
       - name: Compile and test application
         run: mvn -B clean verify
 
+      # ETAPE 5 : Analyser la qualité et la sécurité du code
+      # SonarCloud vérifie le code et les résultats des tests
+      # On attend la validation du Quality Gate
       - name: SonarCloud analysis and Quality Gate
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+
+        # Les informations sensibles sont stockées dans GitHub Secrets
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_ORGANIZATION: ${{ secrets.SONAR_ORGANIZATION }}
@@ -67,13 +90,17 @@ jobs:
             -Dsonar.qualitygate.wait=true \
             -Dsonar.qualitygate.timeout=300
 
+      # ETAPE 6 : Construire l'image Docker de SentinelOps
       - name: Build Docker image
         run: docker build -t sentinelops:latest .
 
+      # ETAPE 7 : Vérifier que le conteneur fonctionne
+      # On démarre l'application et on teste son accessibilité
       - name: Test Docker container
         run: |
           docker run -d --name sentinelops-test -p 127.0.0.1:8080:8080 sentinelops:latest
 
+          # Vérifier régulièrement si l'application est disponible
           for i in $(seq 1 30); do
             if curl -fsS http://localhost:8080/actuator/health; then
               curl -fsS http://localhost:8080/ -o /dev/null
@@ -83,9 +110,13 @@ jobs:
             sleep 2
           done
 
+          # Afficher les logs en cas de problème
           docker logs sentinelops-test
           exit 1
 
+      # ETAPE 8 : Scanner l'image Docker avec Trivy
+      # Détecter les vulnérabilités HIGH et CRITICAL
+      # Bloquer le pipeline si elles sont détectées
       - name: Scan Docker image with Trivy
         id: trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
@@ -99,6 +130,7 @@ jobs:
           exit-code: '1'
           ignore-unfixed: false
 
+      # Sauvegarder le rapport de sécurité Trivy
       - name: Upload Trivy security report
         if: always() && steps.trivy.outcome != 'skipped'
         uses: actions/upload-artifact@v7
@@ -106,23 +138,32 @@ jobs:
           name: trivy-report
           path: trivy-report.json
 
+      # ETAPE 9 : Publier l'image sur Docker Hub
+      # Publication uniquement si le pipeline réussit
+      # et si le code est envoyé sur la branche main
       - name: Publish secure image to Docker Hub
         if: success() && github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
+          # Déconnexion automatique à la fin
           trap 'docker logout' EXIT
 
+          # Connexion sécurisée à Docker Hub
           printf '%s' "$DOCKERHUB_TOKEN" | docker login \
             --username "$DOCKERHUB_USERNAME" --password-stdin
 
+          # Créer deux tags pour identifier notre image
           docker tag sentinelops:latest "$DOCKERHUB_USERNAME/sentinelops:latest"
           docker tag sentinelops:latest "$DOCKERHUB_USERNAME/sentinelops:$GITHUB_SHA"
 
+          # Envoyer les images vers Docker Hub
           docker push "$DOCKERHUB_USERNAME/sentinelops:$GITHUB_SHA"
           docker push "$DOCKERHUB_USERNAME/sentinelops:latest"
 
+      # ETAPE 10 : Nettoyer l'environnement de test
+      # Supprimer le conteneur même si le pipeline échoue
       - name: Cleanup test container
         if: always()
         run: docker rm -f sentinelops-test || true
