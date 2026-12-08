@@ -14,7 +14,7 @@ jobs:
   build-and-test:
     name: Build and Test SentinelOps
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -71,6 +71,26 @@ jobs:
 
           docker logs sentinelops-test
           exit 1
+
+      - name: Scan Docker image with Trivy
+        id: trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          scan-type: 'image'
+          image-ref: 'sentinelops:latest'
+          format: 'json'
+          output: 'trivy-report.json'
+          severity: 'HIGH,CRITICAL'
+          scanners: 'vuln'
+          exit-code: '1'
+          ignore-unfixed: false
+
+      - name: Upload Trivy security report
+        if: always() && steps.trivy.outcome != 'skipped'
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-report
+          path: trivy-report.json
 
       - name: Cleanup test container
         if: always()
