@@ -1,348 +1,63 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SentinelOps | DevSecOps Control Center</title>
-
 <style>
-* { box-sizing: border-box; }
-
-:root {
-    --bg: #080e19;
-    --panel: #111c2e;
-    --border: #26354b;
-    --cyan: #22d3ee;
-    --green: #4ade80;
-    --muted: #94a3b8;
-}
-
-body {
-    margin: 0;
-    background: var(--bg);
-    color: #e2e8f0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
-
-header {
-    padding: 24px 5%;
-    border-bottom: 1px solid var(--border);
-    background: #0d1626;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    color: var(--cyan);
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-main {
-    max-width: 1400px;
-    margin: auto;
-    padding: 40px 5%;
-}
-
-h1 { margin-bottom: 5px; }
-h2 { font-size: 19px; }
-p { color: var(--muted); line-height: 1.6; }
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    margin: 25px 0;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    transition: 0.2s;
-}
-
-.card:hover {
-    border-color: var(--cyan);
-    transform: translateY(-3px);
-}
-
-.label {
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.value {
-    font-size: 25px;
-    font-weight: 700;
-    margin: 14px 0;
-    color: var(--cyan);
-}
-
-.online { color: var(--green); }
-.offline { color: #f87171; }
-
-.badge {
-    display: inline-block;
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.pipeline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.stage {
-    flex: 1;
-    min-width: 110px;
-    background: #17263c;
-    border: 1px solid var(--border);
-    padding: 18px 12px;
-    text-align: center;
-    border-radius: 8px;
-}
-
-.stage strong {
-    color: var(--cyan);
-    display: block;
-    margin-bottom: 8px;
-}
-
-.arrow { color: var(--cyan); }
-
-button, .link {
-    background: #153247;
-    color: var(--cyan);
-    border: 1px solid #24546b;
-    padding: 10px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-button:hover, .link:hover {
-    background: #204a62;
-}
-
-.actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 20px 0;
-}
-
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 30px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    letter-spacing: 2px;
-}
+:root{color-scheme:dark;--bg:#090f19;--panel:#111b2b;--line:#26354a;--muted:#9bacc2;--cyan:#38d7ed;--green:#5ee4a0;--red:#ff8395;--amber:#f5cb75}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf0f8;font:15px/1.5 system-ui,sans-serif}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}header{border-bottom:1px solid var(--line);background:#101827;padding:22px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:26px;letter-spacing:4px;font-weight:850;color:var(--cyan)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px}.wrap{max-width:1500px;margin:auto;padding:32px clamp(18px,4vw,60px) 48px}h1{font-size:clamp(25px,4vw,38px);margin:7px 0}h2{font-size:20px;margin:32px 0 14px}p{margin:6px 0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:19px;min-width:0}.label{color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:11px}.value{font-size:clamp(23px,3vw,32px);font-weight:750;margin:12px 0 5px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;letter-spacing:.5px;white-space:nowrap}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.unknown{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}.button,button{background:#16263a;color:var(--cyan);border:1px solid #2b455a;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}.button:hover,button:hover{background:#1f344a;text-decoration:none}button:disabled{opacity:.5;cursor:default}.bar{height:7px;border-radius:10px;background:#26354a;overflow:hidden;margin-top:13px}.bar>span{height:100%;display:block;width:0%;background:var(--cyan);transition:width .3s}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pipeline{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stage{border:1px solid var(--line);border-radius:9px;padding:13px;background:#0d1624;display:flex;justify-content:space-between;align-items:center;gap:8px}.stage strong{font-size:13px}.history{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}canvas{display:block;width:100%;height:105px;margin-top:10px}.note{font-size:12px;color:var(--muted);margin-top:13px}footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.pipeline,.history{grid-template-columns:1fr}.panel{padding:14px}.stage{flex-wrap:wrap}}
 </style>
 </head>
-
 <body>
-
-<header>
-    <div>
-        <div class="logo">SENTINELOPS</div>
-        <div class="subtitle">DEVSECOPS CONTROL CENTER</div>
-    </div>
-    <div class="badge" id="systemBadge">CHECKING SYSTEM...</div>
-</header>
-
-<main>
-
-    <div class="label">Security operations / Overview</div>
-    <h1>Security & Infrastructure Dashboard</h1>
-    <p>Continuous integration, automated security analysis
-       and real-time application monitoring.</p>
-
-    <div class="grid">
-
-        <div class="card">
-            <div class="label">Application Health</div>
-            <div class="value" id="health">Checking...</div>
-            <p>Live Spring Boot Actuator health check</p>
-            <span class="badge">LIVE MONITORING</span>
-        </div>
-
-        <div class="card">
-            <div class="label">Health Check Latency</div>
-            <div class="value" id="latency">-- ms</div>
-            <p>Browser-to-application response time</p>
-            <span class="badge">LIVE METRIC</span>
-        </div>
-
-        <div class="card">
-            <div class="label">CI/CD Pipeline</div>
-            <div class="value">GitHub Actions</div>
-            <p>Automated integration and image publication</p>
-            <span class="badge">PLANNED</span>
-        </div>
-
-        <div class="card">
-            <div class="label">Secret Detection</div>
-            <div class="value">Gitleaks</div>
-            <p>Detection of exposed credentials and tokens</p>
-            <span class="badge">PLANNED</span>
-        </div>
-
-        <div class="card">
-            <div class="label">Vulnerability Scanner</div>
-            <div class="value">Trivy</div>
-            <p>Container and dependency security analysis</p>
-            <span class="badge">PLANNED</span>
-        </div>
-
-        <div class="card">
-            <div class="label">Static Code Analysis</div>
-            <div class="value">SonarCloud</div>
-            <p>Security, reliability and maintainability</p>
-            <span class="badge">PLANNED</span>
-        </div>
-
-        <div class="card">
-            <div class="label">Metrics Collection</div>
-            <div class="value">Prometheus</div>
-            <p>Application and JVM performance metrics</p>
-            <span class="badge">PLANNED</span>
-        </div>
-
-        <div class="card">
-            <div class="label">Observability</div>
-            <div class="value">Grafana</div>
-            <p>Dashboards and infrastructure supervision</p>
-            <span class="badge">PLANNED</span>
-        </div>
-
-    </div>
-
-    <div class="card">
-        <h2>DevSecOps Pipeline Architecture</h2>
-        <p>Target workflow: security validation before publication.</p>
-
-        <div class="pipeline">
-            <div class="stage">
-                <strong>01</strong>Git Push
-            </div>
-            <span class="arrow">&#8594;</span>
-            <div class="stage">
-                <strong>02</strong>Gitleaks
-            </div>
-            <span class="arrow">&#8594;</span>
-            <div class="stage">
-                <strong>03</strong>Maven
-            </div>
-            <span class="arrow">&#8594;</span>
-            <div class="stage">
-                <strong>04</strong>SonarCloud
-            </div>
-            <span class="arrow">&#8594;</span>
-            <div class="stage">
-                <strong>05</strong>Docker Build
-            </div>
-            <span class="arrow">&#8594;</span>
-            <div class="stage">
-                <strong>06</strong>Trivy
-            </div>
-            <span class="arrow">&#8594;</span>
-            <div class="stage">
-                <strong>07</strong>Publish
-            </div>
-        </div>
-
-        <p>Failed security checks must block image publication.</p>
-    </div>
-
-    <div class="actions">
-        <button id="refreshButton">Refresh Health Check</button>
-        <a class="link" href="/actuator/health" target="_blank"
-           rel="noopener">Health Endpoint</a>
-    </div>
-
-    <p id="lastCheck">Waiting for health check...</p>
-
+<header><div><div class="brand">SENTINELOPS</div><div class="sub">DEVSECOPS CONTROL CENTER / 2.0</div></div><span id="system" class="badge unknown">CHECKING APPLICATION</span></header>
+<main class="wrap">
+<div class="eyebrow">OPERATIONS / LIVE OVERVIEW</div><h1>Security &amp; Infrastructure Dashboard</h1><p>Live application telemetry and the latest main-branch security pipeline.</p>
+<div class="toolbar"><a class="button" href="http://localhost:3001" target="_blank" rel="noopener">Grafana dashboards ↗</a><a class="button" href="http://localhost:9090/targets" target="_blank" rel="noopener">Prometheus targets ↗</a><a class="button" href="https://sonarcloud.io/summary/overall?id=rouatbirayen9-cell_SentinelOps&amp;branch=main" target="_blank" rel="noopener">SonarCloud ↗</a><a class="button" href="https://hub.docker.com/r/rayen009/sentinelops/tags" target="_blank" rel="noopener">Docker Hub ↗</a></div>
+<div class="row"><h2>01 / Application telemetry</h2><span class="small" id="metricTime">Waiting for first sample</span></div>
+<section class="grid" aria-label="Application metrics">
+<div class="panel"><div class="label">Application health</div><div class="value unknown" id="health">—</div><div class="small">Spring Boot Actuator</div></div>
+<div class="panel"><div class="label">Health check latency</div><div class="value" id="latency">—</div><div class="small">Browser round-trip time</div></div>
+<div class="panel"><div class="label">Process CPU</div><div class="value" id="cpu">—</div><div class="bar"><span id="cpuBar"></span></div><div class="small">Java process utilisation</div></div>
+<div class="panel"><div class="label">JVM heap used</div><div class="value" id="heap">—</div><div class="bar"><span id="heapBar"></span></div><div class="small" id="heapDetail">Heap memory</div></div>
+<div class="panel"><div class="label">Process uptime</div><div class="value" id="uptime">—</div><div class="small">Since last JVM start</div></div>
+<div class="panel"><div class="label">HTTP requests</div><div class="value" id="requests">—</div><div class="small">Recorded total, including monitoring requests</div></div>
+<div class="panel"><div class="label">HTTP 5xx responses</div><div class="value" id="errors">—</div><div class="small">Recorded server errors since start</div></div>
+<div class="panel"><div class="label">Live JVM threads</div><div class="value" id="threads">—</div><div class="small">Current Java thread count</div></div>
+</section>
+<section class="history"><div class="panel"><div class="row"><div class="label">Process CPU / recent samples</div><span class="small">0–100%</span></div><canvas id="cpuChart" aria-label="Recent CPU samples"></canvas></div><div class="panel"><div class="row"><div class="label">Heap usage / recent samples</div><span class="small">0–100%</span></div><canvas id="heapChart" aria-label="Recent heap usage samples"></canvas></div></section>
+<div class="row"><h2>02 / Security pipeline</h2><button id="refresh">Refresh pipeline</button></div>
+<section class="panel"><div class="row"><div><div class="label">Latest push workflow · main</div><div class="value unknown" id="runStatus">Checking</div><div class="small" id="runInfo">Requesting public GitHub Actions data…</div></div><a id="runLink" class="button" href="https://github.com/rouatbirayen9-cell/SentinelOps/actions" target="_blank" rel="noopener">Open run / reports ↗</a></div>
+<div class="pipeline" id="stages"></div><div class="note" id="pipelineNote" role="status">Security checks are read from GitHub, not simulated. A passed scan only means the configured checks passed.</div></section>
+<footer>SentinelOps 2.0 · Local metrics refresh every 5 seconds · Public GitHub data refreshes every 2 minutes · No access tokens are stored in this page.</footer>
 </main>
-
-<footer>
-    SENTINELOPS | SECURITY BY DESIGN | DEVSECOPS PROJECT
-</footer>
-
 <script>
-let checking = false;
-
-async function checkHealth() {
-    if (checking) return;
-    checking = true;
-
-    const start = performance.now();
-    const health = document.getElementById("health");
-    const badge = document.getElementById("systemBadge");
-    const latency = document.getElementById("latency");
-
-    try {
-        const response = await fetch("/actuator/health", {
-            cache: "no-store",
-            signal: AbortSignal.timeout(4000)
-        });
-
-        const data = await response.json();
-        const isHealthy = response.ok && data.status === "UP";
-
-        health.textContent = isHealthy ? "ONLINE" : "UNHEALTHY";
-        health.className = isHealthy ? "value online" : "value offline";
-
-        badge.textContent = isHealthy ?
-            "SYSTEM OPERATIONAL" : "SYSTEM WARNING";
-
-        badge.style.color = isHealthy ? "#4ade80" : "#f87171";
-
-        latency.textContent =
-            Math.round(performance.now() - start) + " ms";
-
-    } catch (error) {
-        health.textContent = "UNREACHABLE";
-        health.className = "value offline";
-        badge.textContent = "CONNECTION LOST";
-        badge.style.color = "#f87171";
-        latency.textContent = "-- ms";
-    } finally {
-        document.getElementById("lastCheck").textContent =
-            "Last health check: " + new Date().toLocaleTimeString();
-        checking = false;
-    }
-}
-
-document.getElementById("refreshButton")
-    .addEventListener("click", checkHealth);
-
-checkHealth();
-setInterval(checkHealth, 5000);
+'use strict';
+const $=id=>document.getElementById(id);
+const repo='rouatbirayen9-cell/SentinelOps';
+const api='https://api.github.com/repos/'+repo;
+const stages=[['Gitleaks','Run Gitleaks security scan'],['Maven tests','Compile and test application'],['SonarCloud / Quality Gate','SonarCloud analysis and Quality Gate'],['Docker build','Build Docker image'],['Container test','Test Docker container'],['Trivy','Scan Docker image with Trivy'],['Security report','Upload Trivy security report'],['Docker Hub publication','Publish secure image to Docker Hub']];
+const stageEls=new Map();
+for(const [label,key] of stages){const row=document.createElement('div');row.className='stage';const title=document.createElement('strong');title.textContent=label;const state=document.createElement('span');state.className='badge unknown';state.textContent='UNKNOWN';row.append(title,state);$('stages').append(row);stageEls.set(key,state);}
+function set(id,text,cls){const el=$(id);el.textContent=text;if(cls)el.className=cls;}
+function status(raw){const s=String(raw||'unknown');if(s==='success')return ['PASSED','ok'];if(['failure','timed_out','action_required','startup_failure'].includes(s))return ['FAILED','bad'];if(['queued','in_progress','waiting','requested','pending'].includes(s))return [s.replaceAll('_',' ').toUpperCase(),'warn'];return [s.replaceAll('_',' ').toUpperCase(),'unknown'];}
+function stageStatus(key,raw){const [label,c]=status(raw);const el=stageEls.get(key);el.textContent=label;el.className='badge '+c;}
+async function json(url,timeout=6500){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeout);try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal,headers:{Accept:'application/json'}});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{http:r.status});return await r.json();}finally{clearTimeout(timer);}}
+async function metric(name,stat='VALUE',tag){try{const query=tag?'?tag='+encodeURIComponent(tag):'';const r=await json('/actuator/metrics/'+name+query);const n=r.measurements?.find(m=>m.statistic===stat)?.value;return typeof n==='number'&&Number.isFinite(n)&&n>=0?n:null;}catch{return null;}}
+const fmt=(n,d=0)=>n===null?'—':n.toLocaleString(undefined,{maximumFractionDigits:d});
+const mb=n=>n===null?'—':fmt(n/1048576,1)+' MiB';
+const pct=n=>n===null?'—':fmt(n*100,1)+'%';
+function bar(id,n){$(id).style.width=n===null?'0%':Math.min(100,Math.max(0,n*100))+'%';}
+function duration(n){if(n===null)return '—';const s=Math.floor(n);return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m '+s%60+'s';}
+const series={cpu:[],heap:[]};
+function plot(id,values){const c=$(id);const w=Math.max(10,c.clientWidth),h=105,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.strokeStyle='#26354a';for(const y of [10,52,94]){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}ctx.strokeStyle='#38d7ed';ctx.lineWidth=2;ctx.beginPath();let started=false;values.forEach((n,i)=>{if(n===null){started=false;return;}const x=values.length===1?w-4:4+i*(w-8)/(values.length-1),y=94-Math.max(0,Math.min(1,n))*84;if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);});ctx.stroke();}
+function addSample(cpu,heap){for(const [key,n] of [['cpu',cpu],['heap',heap]]){series[key].push(n);if(series[key].length>60)series[key].shift();plot(key+'Chart',series[key]);}}
+let localBusy=false;
+async function refreshLocal(){if(localBusy)return;localBusy=true;try{const start=performance.now();let health;try{health=await json('/actuator/health');}catch{health=null;}const up=health?.status==='UP';set('health',health?health.status:'UNREACHABLE','value '+(up?'ok':'bad'));set('system',up?'APPLICATION ONLINE':health?'APPLICATION NOT UP':'HEALTH CHECK UNREACHABLE','badge '+(up?'ok':'bad'));set('latency',health?Math.round(performance.now()-start)+' ms':'—');if(!health){for(const id of ['cpu','heap','uptime','requests','errors','threads'])set(id,'—');bar('cpuBar',null);bar('heapBar',null);set('heapDetail','Metrics unavailable');addSample(null,null);set('metricTime','Last check: '+new Date().toLocaleTimeString());return;}
+const [cpu,used,max,uptime,requests,errors,threads]=await Promise.all([metric('process.cpu.usage'),metric('jvm.memory.used','VALUE','area:heap'),metric('jvm.memory.max','VALUE','area:heap'),metric('process.uptime'),metric('http.server.requests','COUNT'),metric('http.server.requests','COUNT','outcome:SERVER_ERROR'),metric('jvm.threads.live')]);const ratio=used!==null&&max!==null&&max>0?used/max:null;set('cpu',pct(cpu));bar('cpuBar',cpu);set('heap',mb(used));bar('heapBar',ratio);set('heapDetail',ratio===null?'Heap memory; limit unavailable':pct(ratio)+' of '+mb(max));set('uptime',duration(uptime));set('requests',fmt(requests));set('errors',errors===null?'—':fmt(errors));set('threads',fmt(threads));addSample(cpu,ratio);set('metricTime','Last check: '+new Date().toLocaleTimeString());}finally{localBusy=false;}}
+let pipelineBusy=false,lastRequest=0;
+async function refreshPipeline(){if(pipelineBusy||Date.now()-lastRequest<15000)return;pipelineBusy=true;lastRequest=Date.now();$('refresh').disabled=true;try{const result=await json(api+'/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=1',12000);const run=result.workflow_runs?.[0];if(!run)throw new Error('No workflow run found');const [label,cls]=status(run.conclusion||run.status);set('runStatus',label,'value '+cls);set('runInfo','Run #'+run.run_number+' · '+String(run.head_sha||'').slice(0,7)+' · '+new Date(run.updated_at).toLocaleString());$('runLink').href='https://github.com/'+repo+'/actions/runs/'+encodeURIComponent(run.id);const data=await json(api+'/actions/runs/'+encodeURIComponent(run.id)+'/attempts/'+encodeURIComponent(run.run_attempt||1)+'/jobs?per_page=100',12000);const steps=(data.jobs||[]).flatMap(j=>j.steps||[]);for(const [,key] of stages){const step=steps.find(s=>s.name===key);stageStatus(key,step?.conclusion||step?.status||(run.status==='completed'?'not_run':'pending'));}set('pipelineNote','GitHub checked at '+new Date().toLocaleTimeString()+'. Latest main push only; scan results apply to that commit, not to every running instance.');}catch(e){set('runStatus','UNAVAILABLE','value unknown');set('runInfo','GitHub data could not be retrieved.');for(const [,key] of stages)stageStatus(key,'unknown');set('pipelineNote','Public GitHub API unavailable or rate-limited ('+e.message+'). Open GitHub Actions to verify results.');$('runLink').href='https://github.com/'+repo+'/actions';}finally{pipelineBusy=false;setTimeout(()=>{$('refresh').disabled=false;},15000);}}
+$('refresh').addEventListener('click',refreshPipeline);window.addEventListener('resize',()=>{plot('cpuChart',series.cpu);plot('heapChart',series.heap);});refreshLocal();refreshPipeline();setInterval(refreshLocal,5000);setInterval(refreshPipeline,120000);
 </script>
-
 </body>
 </html>
